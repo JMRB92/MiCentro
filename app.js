@@ -1,4 +1,4 @@
-import { cities } from './directory.js';
+import { cities, regionalCalendar, services } from './directory.js';
 
 const storageKey = 'mi-centro.school-id';
 const byId = (id) => document.getElementById(id);
@@ -22,20 +22,36 @@ function updateSchools(schoolId = '') {
   enter.disabled = !schoolField.value;
 }
 
-function openPortal(city, school, moveFocus = true) {
-  activeSchool = { city, school };
-  byId('school-city').textContent = city.name + ' · ' + city.province;
-  byId('school-title').textContent = school.name;
-  const links = byId('school-links');
+function renderLinks(listId, entries) {
+  const links = byId(listId);
   links.replaceChildren();
-  for (const { name, url } of school.links) {
+  for (const { name, url, detail } of entries) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
     link.textContent = name;
+    if (detail) {
+      const description = document.createElement('span');
+      description.textContent = detail;
+      link.append(description);
+    }
     item.append(link);
     links.append(item);
   }
+}
+
+function openPortal(city, school, moveFocus = true) {
+  activeSchool = { city, school };
+  byId('school-city').textContent = city.name + ' · ' + city.province;
+  byId('school-title').textContent = school.name;
+  byId('school-studies').textContent = school.studies;
+  byId('school-address').textContent = school.address;
+  const phone = byId('school-phone');
+  phone.textContent = school.phone;
+  phone.href = 'tel:+34' + school.phone.replaceAll(' ', '');
+  renderLinks('news-links', [...school.news, regionalCalendar]);
+  renderLinks('school-links', school.links);
+  renderLinks('service-links', [school.secretary, ...services]);
   byId('storage-note').hidden = selectionSaved;
   portal.style.setProperty('--accent', school.accent);
   document.title = school.name + ' | Mi Centro';
@@ -70,6 +86,9 @@ byId('change').addEventListener('click', () => {
   portal.hidden = true;
   selector.hidden = false;
   document.title = 'Mi Centro';
+  if (['#actualidad', '#informacion', '#tramites'].includes(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   byId('selector-title').focus();
 });
 

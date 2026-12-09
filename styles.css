@@ -45,3 +45,26 @@ h2 { margin: 2rem 0 .75rem; font-size: 1.15rem; }
   text-decoration: none;
 }
 .school-links a:hover { text-decoration: underline; }
+main:has(#portal:not([hidden])) { width: min(100% - 2rem, 61rem); margin-block: clamp(1.25rem, 4vw, 3rem); }
+#portal { padding: 0; overflow: hidden; }
+.school-banner { background: var(--accent); color: white; padding: clamp(1.35rem, 5vw, 3rem); }
+.school-banner p { color: inherit; margin-bottom: 0; }
+.school-banner .location { margin-bottom: .65rem; }
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.5rem;
+  padding: .65rem clamp(1.25rem, 5vw, 3rem);
+  background: #f5faf8;
+  border-bottom: 1px solid #c9ded6;
+}
+.section-nav a, .contact a { color: var(--accent); font-weight: 650; padding-block: .35rem; text-underline-offset: .2em; }
+.school-content { padding: 0 clamp(1.25rem, 5vw, 3rem) 2rem; }
+.portal-section { padding: 0; border: 0; border-radius: 0; box-shadow: none; scroll-margin-top: 1rem; }
+.portal-section h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-top: 1.75rem; }
+.portal-section p { max-width: none; }
+.contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.25rem; margin-bottom: .8rem; }
+.contact p { margin: 0; }
+.school-links a { flex-direction: column; align-items: flex-start; justify-content: center; gap: .2rem; height: 100%; }
+.school-links a span { color: #405961; font-size: .875rem; font-weight: 400; }
+#storage-note { padding-inline: clamp(1.25rem, 5vw, 3rem); }

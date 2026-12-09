@@ -26,11 +26,36 @@
   </form>
 </section>
 <section id="portal" hidden aria-labelledby="school-title">
-  <p id="school-city" class="location"></p>
-  <h1 id="school-title" tabindex="-1"></h1>
-  <h2>Accesos rápidos</h2>
-  <ul id="school-links" class="school-links"></ul>
-  <button id="change" class="secondary" type="button">Cambiar de centro</button>
+  <div class="school-banner">
+    <p id="school-city" class="location"></p>
+    <h1 id="school-title" tabindex="-1"></h1>
+    <p id="school-studies"></p>
+  </div>
+  <nav class="section-nav" aria-label="Secciones del centro">
+    <a href="#actualidad">Actualidad</a>
+    <a href="#informacion">El centro</a>
+    <a href="#tramites">Trámites</a>
+  </nav>
+  <div class="school-content">
+    <section class="portal-section" id="actualidad" aria-labelledby="actualidad-title">
+      <h2 id="actualidad-title">Actualidad y calendario</h2>
+      <ul id="news-links" class="school-links"></ul>
+    </section>
+    <section class="portal-section" id="informacion" aria-labelledby="informacion-title">
+      <h2 id="informacion-title">Conoce tu centro</h2>
+      <div class="contact">
+        <p id="school-address"></p>
+        <a id="school-phone"></a>
+      </div>
+      <ul id="school-links" class="school-links"></ul>
+    </section>
+    <section class="portal-section" id="tramites" aria-labelledby="tramites-title">
+      <h2 id="tramites-title">Trámites y plataformas</h2>
+      <p>Completa las gestiones e inicia sesión en la plataforma oficial correspondiente.</p>
+      <ul id="service-links" class="school-links"></ul>
+    </section>
+    <button id="change" class="secondary" type="button">Cambiar de centro</button>
+  </div>
   <p id="storage-note" role="status" hidden>El navegador no ha guardado la selección. Tendrás que elegir centro en la próxima visita.</p>
 </section>
 </main>
