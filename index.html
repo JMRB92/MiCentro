@@ -63,10 +63,18 @@
   <div class="viewer-bar">
     <button id="viewer-back" type="button" class="secondary" autofocus>Volver a Mi Centro</button>
     <h2 id="viewer-title"></h2>
-    <a id="viewer-external" class="primary" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
-    <p>Si la página no se muestra o necesitas iniciar sesión, ábrela en otra pestaña.</p>
+    <a id="viewer-external" class="primary" target="_blank" rel="noopener noreferrer">Abrir página original</a>
   </div>
-  <iframe id="viewer-page" title="Página externa"
+  <div id="viewer-summary" hidden>
+    <div class="summary-card">
+      <p id="viewer-school" class="location"></p>
+      <p id="viewer-description"></p>
+      <p id="viewer-address" hidden></p>
+      <a id="viewer-phone" hidden></a>
+      <p>La página original se abre en otra pestaña y puedes volver aquí en cualquier momento.</p>
+    </div>
+  </div>
+  <iframe id="viewer-page" hidden title="Página externa"
     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
     referrerpolicy="no-referrer"></iframe>
 </dialog>

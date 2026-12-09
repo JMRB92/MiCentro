@@ -13,11 +13,26 @@ const viewer = byId('viewer');
 const viewerPage = byId('viewer-page');
 const viewerBack = byId('viewer-back');
 
-function openViewer(name, url) {
+function openViewer({ name, url, detail, embedded = false, showContact = false }) {
+  const { school } = activeSchool;
+  const summary = byId('viewer-summary');
+  byId('viewer-school').textContent = school.name;
+  byId('viewer-description').textContent = detail;
+  const address = byId('viewer-address');
+  const phone = byId('viewer-phone');
+  address.hidden = !showContact;
+  phone.hidden = !showContact;
+  if (showContact) {
+    address.textContent = school.address;
+    phone.textContent = 'Llamar al ' + school.phone;
+    phone.href = 'tel:+34' + school.phone.replaceAll(' ', '');
+  }
+  summary.hidden = embedded;
+  viewerPage.hidden = !embedded;
   byId('viewer-title').textContent = name;
   byId('viewer-external').href = url;
   viewerPage.title = name;
-  viewerPage.src = url;
+  if (embedded) viewerPage.src = url;
   viewer.showModal();
 }
 
@@ -40,7 +55,8 @@ function updateSchools(schoolId = '') {
 function renderLinks(listId, entries) {
   const links = byId(listId);
   links.replaceChildren();
-  for (const { name, url, detail } of entries) {
+  for (const entry of entries) {
+    const { name, url, detail } = entry;
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
@@ -49,7 +65,7 @@ function renderLinks(listId, entries) {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openViewer(name, url);
+      openViewer(entry);
     });
     link.textContent = name;
     if (detail) {
