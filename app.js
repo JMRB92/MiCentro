@@ -68,28 +68,49 @@ function searchable(text) {
   return text.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
+const pages = [...portal.querySelectorAll('.portal-section')];
+const navigation = [...portal.querySelectorAll('.section-nav a')];
+let currentPage = pages[0];
+
 function filterLinks() {
   const tokens = searchable(searchField.value).trim().split(/\s+/).filter(Boolean);
   let count = 0;
-  for (const section of portal.querySelectorAll('.portal-section')) {
-    let matches = 0;
-    for (const item of section.querySelectorAll('[data-search]')) {
-      item.hidden = !tokens.every((token) => item.dataset.search.includes(token));
-      if (!item.hidden) matches++;
-    }
-    section.hidden = matches === 0;
-    count += matches;
+  for (const item of currentPage.querySelectorAll('[data-search]')) {
+    item.hidden = !tokens.every((token) => item.dataset.search.includes(token));
+    if (!item.hidden) count++;
   }
   searchStatus.hidden = tokens.length === 0;
-  searchStatus.textContent = count === 0 ? 'Sin resultados. Prueba otra palabra.' :
+  searchStatus.textContent = count === 0 ? 'Sin resultados en esta página.' :
     count === 1 ? '1 resultado' : count + ' resultados';
 }
 
+function showPage(moveFocus = false) {
+  currentPage = pages.find(({ id }) => '#' + id === location.hash) ?? pages[0];
+  for (const page of pages) page.hidden = page !== currentPage;
+  for (const link of navigation) {
+    if (link.hash === '#' + currentPage.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  searchField.value = '';
+  filterLinks();
+  const heading = byId(currentPage.getAttribute('aria-labelledby'));
+  document.title = heading.textContent + ' | ' + activeSchool.school.name + ' | Mi Centro';
+  if (moveFocus) {
+    heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
 searchField.addEventListener('input', filterLinks);
-for (const link of portal.querySelectorAll('.section-nav a')) {
-  link.addEventListener('click', () => {
-    searchField.value = '';
-    filterLinks();
+window.addEventListener('hashchange', () => {
+  if (!portal.hidden) showPage(true);
+});
+for (const link of navigation) {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+    showPage(true);
   });
 }
 
@@ -129,8 +150,6 @@ function openPortal(city, school, moveFocus = true) {
   renderLinks('school-links', school.links);
   renderLinks('service-links', [school.secretary, ...services]);
   renderLinks('education-links', education);
-  searchField.value = '';
-  filterLinks();
   byId('storage-note').hidden = selectionSaved;
   const badge = byId('school-logo');
   badge.src = school.logo;
@@ -138,9 +157,9 @@ function openPortal(city, school, moveFocus = true) {
   portal.style.setProperty('--accent', school.accent);
   portal.style.setProperty('--school-highlight', school.highlight);
   viewer.style.setProperty('--accent', school.accent);
-  document.title = school.name + ' | Mi Centro';
   selector.hidden = true;
   portal.hidden = false;
+  showPage();
   if (moveFocus) byId('school-title').focus();
 }
 
@@ -170,9 +189,6 @@ byId('change').addEventListener('click', () => {
   portal.hidden = true;
   selector.hidden = false;
   document.title = 'Mi Centro';
-  if (['#actualidad', '#informacion', '#educacion', '#tramites'].includes(location.hash)) {
-    history.replaceState(null, '', location.pathname + location.search);
-  }
   byId('selector-title').focus();
 });
 

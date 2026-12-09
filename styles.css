@@ -162,3 +162,10 @@ body:has(#viewer[open]) { overflow: hidden; }
   .school-heading h1 { font-size: clamp(1.6rem, 7vw, 2.25rem); }
   #school-studies { font-size: .9rem; }
 }
+.section-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: white;
+  padding-inline: .7rem;
+  border-radius: .55rem;
+  text-decoration: none;
+}
