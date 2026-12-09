@@ -4,7 +4,7 @@ export const education = [
     "tags": "secundaria asignaturas materias currículo",
     "detail": "Consulta las materias y optativas de ESO en Extremadura.",
     "source": "DOE · Decreto 110/2022",
-    "url": "https://doe.juntaex.es/eli/es-ex/d/2022/08/22/110",
+    "url": "https://doe.juntaex.es/otrosFormatos/html.php?anio=2022&doe=1640o&xml=2022040165",
     "related": {
       "label": "DOE · Decreto 155/2026",
       "url": "https://doe.juntaex.es/otrosFormatos/html.php?anio=2026&doe=1480o&xml=2026040196"
