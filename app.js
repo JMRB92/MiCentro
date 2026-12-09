@@ -1,3 +1,4 @@
+import { education } from './education.js';
 import { cities, regionalCalendar, services } from './directory.js';
 
 const storageKey = 'mi-centro.school-id';
@@ -13,10 +14,10 @@ const viewer = byId('viewer');
 const viewerPage = byId('viewer-page');
 const viewerBack = byId('viewer-back');
 
-function openViewer({ name, url, detail, embedded = false, showContact = false }) {
+function openViewer({ name, url, detail, source, related, embedded = false, showContact = false }) {
   const { school } = activeSchool;
   const summary = byId('viewer-summary');
-  byId('viewer-school').textContent = school.name;
+  byId('viewer-school').textContent = source ? 'Guía educativa' : school.name;
   byId('viewer-description').textContent = detail;
   const address = byId('viewer-address');
   const phone = byId('viewer-phone');
@@ -30,7 +31,15 @@ function openViewer({ name, url, detail, embedded = false, showContact = false }
   summary.hidden = embedded;
   viewerPage.hidden = !embedded;
   byId('viewer-title').textContent = name;
-  byId('viewer-external').href = url;
+  const external = byId('viewer-external');
+  external.href = url;
+  external.textContent = source ?? 'Abrir página original';
+  const relatedLink = byId('viewer-related');
+  relatedLink.hidden = !related;
+  if (related) {
+    relatedLink.href = related.url;
+    relatedLink.textContent = related.label;
+  }
   viewerPage.title = name;
   if (embedded) viewerPage.src = url;
   viewer.showModal();
@@ -52,27 +61,56 @@ function updateSchools(schoolId = '') {
   enter.disabled = !schoolField.value;
 }
 
+const searchField = byId('portal-search');
+const searchStatus = byId('search-status');
+
+function searchable(text) {
+  return text.toLocaleLowerCase('es').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+}
+
+function filterLinks() {
+  const tokens = searchable(searchField.value).trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const section of portal.querySelectorAll('.portal-section')) {
+    let matches = 0;
+    for (const item of section.querySelectorAll('[data-search]')) {
+      item.hidden = !tokens.every((token) => item.dataset.search.includes(token));
+      if (!item.hidden) matches++;
+    }
+    section.hidden = matches === 0;
+    count += matches;
+  }
+  searchStatus.hidden = tokens.length === 0;
+  searchStatus.textContent = count === 0 ? 'Sin resultados. Prueba otra palabra.' :
+    count === 1 ? '1 resultado' : count + ' resultados';
+}
+
+searchField.addEventListener('input', filterLinks);
+for (const link of portal.querySelectorAll('.section-nav a')) {
+  link.addEventListener('click', () => {
+    searchField.value = '';
+    filterLinks();
+  });
+}
+
 function renderLinks(listId, entries) {
   const links = byId(listId);
   links.replaceChildren();
   for (const entry of entries) {
-    const { name, url, detail } = entry;
+    const { name, url, detail, source, tags } = entry;
+    const searchText = searchable([name, detail, source, tags].filter(Boolean).join(" "));
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    item.dataset.search = searchText;
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       openViewer(entry);
     });
     link.textContent = name;
-    if (detail) {
-      const description = document.createElement('span');
-      description.textContent = detail;
-      link.append(description);
-    }
     item.append(link);
     links.append(item);
   }
@@ -90,6 +128,9 @@ function openPortal(city, school, moveFocus = true) {
   renderLinks('news-links', [...school.news, regionalCalendar]);
   renderLinks('school-links', school.links);
   renderLinks('service-links', [school.secretary, ...services]);
+  renderLinks('education-links', education);
+  searchField.value = '';
+  filterLinks();
   byId('storage-note').hidden = selectionSaved;
   portal.style.setProperty('--accent', school.accent);
   document.title = school.name + ' | Mi Centro';
@@ -124,7 +165,7 @@ byId('change').addEventListener('click', () => {
   portal.hidden = true;
   selector.hidden = false;
   document.title = 'Mi Centro';
-  if (['#actualidad', '#informacion', '#tramites'].includes(location.hash)) {
+  if (['#actualidad', '#informacion', '#educacion', '#tramites'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
   }
   byId('selector-title').focus();
