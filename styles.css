@@ -68,3 +68,38 @@ main:has(#portal:not([hidden])) { width: min(100% - 2rem, 61rem); margin-block: 
 .school-links a { flex-direction: column; align-items: flex-start; justify-content: center; gap: .2rem; height: 100%; }
 .school-links a span { color: #405961; font-size: .875rem; font-weight: 400; }
 #storage-note { padding-inline: clamp(1.25rem, 5vw, 3rem); }
+
+#viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: white;
+}
+#viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+#viewer::backdrop { background: white; }
+body:has(#viewer[open]) { overflow: hidden; }
+.viewer-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .4rem 1rem;
+  align-items: center;
+  padding: max(.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
+  border-bottom: 1px solid #c9ded6;
+  background: #edf4f2;
+}
+.viewer-bar h2 { margin: 0; overflow-wrap: anywhere; }
+.viewer-bar p { grid-column: 1 / -1; margin: 0; max-width: none; font-size: .875rem; }
+#viewer-page { width: 100%; height: 100%; border: 0; }
+@media (max-width: 39rem) {
+  .viewer-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+  .viewer-bar h2 { grid-column: 1 / -1; grid-row: 1; }
+  .viewer-bar button, .viewer-bar a { text-align: center; padding-inline: .35rem; font-size: .875rem; }
+}

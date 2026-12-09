@@ -59,5 +59,16 @@
   <p id="storage-note" role="status" hidden>El navegador no ha guardado la selección. Tendrás que elegir centro en la próxima visita.</p>
 </section>
 </main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <button id="viewer-back" type="button" class="secondary" autofocus>Volver a Mi Centro</button>
+    <h2 id="viewer-title"></h2>
+    <a id="viewer-external" class="primary" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a>
+    <p>Si la página no se muestra o necesitas iniciar sesión, ábrela en otra pestaña.</p>
+  </div>
+  <iframe id="viewer-page" title="Página externa"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+    referrerpolicy="no-referrer"></iframe>
+</dialog>
 </body>
 </html>

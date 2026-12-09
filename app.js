@@ -9,6 +9,21 @@ const schoolField = byId('school');
 const enter = byId('enter');
 const cancel = byId('cancel');
 
+const viewer = byId('viewer');
+const viewerPage = byId('viewer-page');
+const viewerBack = byId('viewer-back');
+
+function openViewer(name, url) {
+  byId('viewer-title').textContent = name;
+  byId('viewer-external').href = url;
+  viewerPage.title = name;
+  viewerPage.src = url;
+  viewer.showModal();
+}
+
+viewerBack.addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => viewerPage.removeAttribute('src'));
+
 let activeSchool = null;
 let selectionSaved = true;
 
@@ -29,6 +44,13 @@ function renderLinks(listId, entries) {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openViewer(name, url);
+    });
     link.textContent = name;
     if (detail) {
       const description = document.createElement('span');
