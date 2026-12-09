@@ -128,3 +128,37 @@ body:has(#viewer[open]) { overflow: hidden; }
   .school-content .school-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .school-content .school-links a { min-height: 3rem; padding: .45rem .6rem; overflow-wrap: anywhere; }
 }
+
+.school-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 3vw, 2rem);
+  border-bottom: .3rem solid var(--school-highlight, var(--accent));
+}
+.school-heading { min-width: 0; }
+.school-banner .location { color: white; }
+.school-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(4.5rem, 15vw, 7rem);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: .85rem;
+  background: white;
+}
+.school-badge img { display: block; width: 82%; height: auto; }
+#portal[data-school="06006863"] .school-badge img {
+  width: 119%;
+  max-width: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 30rem) {
+  .school-banner { align-items: flex-start; }
+  .school-heading h1 { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+  #school-studies { font-size: .9rem; }
+}

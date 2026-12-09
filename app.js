@@ -132,7 +132,12 @@ function openPortal(city, school, moveFocus = true) {
   searchField.value = '';
   filterLinks();
   byId('storage-note').hidden = selectionSaved;
+  const badge = byId('school-logo');
+  badge.src = school.logo;
+  portal.dataset.school = school.id;
   portal.style.setProperty('--accent', school.accent);
+  portal.style.setProperty('--school-highlight', school.highlight);
+  viewer.style.setProperty('--accent', school.accent);
   document.title = school.name + ' | Mi Centro';
   selector.hidden = true;
   portal.hidden = false;

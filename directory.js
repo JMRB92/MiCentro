@@ -22,7 +22,9 @@ export const cities = [
       {
         id: '06006863',
         name: 'IES Albarregas',
-        accent: '#14546c',
+        accent: '#16138a',
+        highlight: '#b7bcff',
+        logo: './assets/ies-albarregas.jpg',
         studies: 'ESO, Bachillerato y Formación Profesional',
         address: 'Avenida Felipe Corchero, 37 · 06800 Mérida',
         phone: '924 00 98 56',
@@ -45,7 +47,9 @@ export const cities = [
       {
         id: '06003370',
         name: 'IES Santa Eulalia',
-        accent: '#7c324a',
+        accent: '#07598e',
+        highlight: '#ff9d59',
+        logo: './assets/ies-santa-eulalia.png',
         studies: 'ESO, Bachillerato, Formación Profesional y enseñanza de adultos',
         address: 'Avenida Reina Sofía, s/n · 06800 Mérida',
         phone: '924 00 94 30',
