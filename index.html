@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Elige tu instituto de Mérida y accede directamente en tus próximas visitas.">
+<title>Mi Centro</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">M</span><strong>Mi Centro</strong></header>
+<main>
+<section id="selector" aria-labelledby="selector-title">
+  <h1 id="selector-title" tabindex="-1">Encuentra tu centro</h1>
+  <p>Elige tu ciudad y tu instituto. En tus próximas visitas entrarás directamente a tu centro.</p>
+  <form id="school-form">
+    <label for="city">Ciudad</label>
+    <select id="city" required><option value="">Selecciona una ciudad</option></select>
+    <label for="school">Centro educativo</label>
+    <select id="school" required disabled><option value="">Elige primero una ciudad</option></select>
+    <div class="actions">
+      <button id="enter" disabled>Entrar al centro</button>
+      <button id="cancel" class="secondary" type="button" hidden>Cancelar</button>
+    </div>
+  </form>
+</section>
+<section id="portal" hidden aria-labelledby="school-title">
+  <p id="school-city" class="location"></p>
+  <h1 id="school-title" tabindex="-1"></h1>
+  <h2>Accesos rápidos</h2>
+  <ul id="school-links" class="school-links"></ul>
+  <button id="change" class="secondary" type="button">Cambiar de centro</button>
+  <p id="storage-note" role="status" hidden>El navegador no ha guardado la selección. Tendrás que elegir centro en la próxima visita.</p>
+</section>
+</main>
+</body>
+</html>
